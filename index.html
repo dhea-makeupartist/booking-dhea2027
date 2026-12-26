@@ -131,7 +131,7 @@
 <header class="no-print">
   <div>
     <h1>DAFTAR BOOKING DHEA MAKEUPARTIST 2027</h1>
-    <p>@dhea.makeupartist • File Terpisah Booking 2027 (Notes + Magic Paste + Drive)</p>
+    <p>@dhea.makeupartist • File Terpisah Booking 2027 (Notes + Magic Paste + PDF per Item)</p>
   </div>
   <span class="badge">BOOKING 2027</span>
 </header>
@@ -374,6 +374,78 @@ function deleteBooking(id) {
   renderNotes();
 }
 
+function downloadBookingPdf(id) {
+  const item = loadBookings().find(x => x.id === id);
+  if (!item) return alert("Data booking tidak ditemukan.");
+
+  const safeSlug = String(item.nama || "booking")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  const docTitle = `Booking-2027-${safeSlug || item.id}-${item.tanggal || ""}`;
+
+  const win = window.open("", "_blank", "width=900,height=650");
+  if (!win) return alert("Izinkan pop-up di browser untuk mengunduh PDF.");
+
+  win.document.write(`<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>${escapeHtml(docTitle)}</title>
+<style>
+  @page { size: A4 landscape; margin: 14mm; }
+  body { font-family: system-ui, -apple-system, sans-serif; color: #25302b; margin: 0; }
+  .sheet { border: 2px solid #2f4f42; border-radius: 12px; padding: 20px; }
+  .head { display: flex; justify-content: space-between; align-items: start; border-bottom: 2px solid #c5a46d; padding-bottom: 12px; margin-bottom: 16px; }
+  .head h1 { margin: 0; font-size: 18px; color: #2f4f42; }
+  .meta { font-size: 12px; color: #66736d; margin-top: 4px; }
+  .badge { background: #2f4f42; color: #fff; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid #dfd8cc; padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { width: 210px; background: #faf8f5; color: #2f4f42; }
+  .money-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+  .box { border: 1px solid #dfd8cc; border-left: 4px solid #c5a46d; border-radius: 8px; padding: 12px; background: #fcfbf8; }
+  .box small { display: block; font-size: 11px; color: #66736d; text-transform: uppercase; }
+  .box strong { font-size: 16px; color: #2f4f42; }
+  .foot { margin-top: 16px; font-size: 12px; color: #66736d; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="head">
+      <div>
+        <h1>RINCIAN BOOKING — DHEA MAKEUPARTIST 2027</h1>
+        <div class="meta">@dhea.makeupartist • ID: ${escapeHtml(item.id)}</div>
+      </div>
+      <span class="badge">${escapeHtml(item.status || "DP")}</span>
+    </div>
+    <table>
+      <tr><th>Nama Klien</th><td><strong>${escapeHtml(item.nama)}</strong></td></tr>
+      <tr><th>Tanggal Job</th><td>${escapeHtml(item.tanggal || "-")}</td></tr>
+      <tr><th>Acara / Paket</th><td>${escapeHtml(item.acara || "-")} — ${escapeHtml(item.paket || "-")}</td></tr>
+      <tr><th>Alamat / Lokasi</th><td>${escapeHtml(item.alamat || "-")}</td></tr>
+      <tr><th>Catatan / Request</th><td style="white-space:pre-line">${escapeHtml(item.catatan || "-")}</td></tr>
+    </table>
+    <div class="money-grid">
+      <div class="box"><small>Total Harga</small><strong>${fmtRp(item.total)}</strong></div>
+      <div class="box"><small>DP Masuk</small><strong>${fmtRp(item.dp)}</strong></div>
+      <div class="box"><small>Sisa Pelunasan</small><strong>${fmtRp(item.sisa)}</strong></div>
+    </div>
+    <div class="foot">
+      <span>Dicetak: ${new Date().toLocaleString("id-ID")}</span>
+      <span>Simpan sebagai PDF (Landscape A4)</span>
+    </div>
+  </div>
+  <script>
+    window.onload = () => {
+      setTimeout(() => { window.print(); }, 200);
+    };
+  <\/script>
+</body>
+</html>`);
+  win.document.close();
+}
+
 function renderNotes() {
   const bulan = selBulan.value;
   const q = searchText.value.trim().toLowerCase();
@@ -405,6 +477,7 @@ function renderNotes() {
         <span>Sisa: <strong>${fmtRp(item.sisa)}</strong></span>
       </div>
       <div class="actions no-print" style="margin-top:4px;">
+        <button type="button" class="gold" onclick="downloadBookingPdf('${item.id}')">Unduh PDF</button>
         <button type="button" class="ghost" onclick="editBooking('${item.id}')">Edit</button>
         <button type="button" class="danger" onclick="deleteBooking('${item.id}')">Hapus</button>
       </div>
