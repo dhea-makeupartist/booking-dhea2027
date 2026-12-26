@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#2f4f42" />
+<title>Daftar Booking Dhea Makeupartist 2027</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<style>
+  :root {
+    --sage: #2f4f42;
+    --sage-dark: #21392f;
+    --cream: #faf8f5;
+    --paper: #ffffff;
+    --gold: #c5a46d;
+    --ink: #25302b;
+    --muted: #66736d;
+    --line: #e2dbd0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: linear-gradient(135deg, var(--sage), var(--sage-dark));
+    color: #fff;
+    padding: 14px 16px;
+    border-bottom: 3px solid var(--gold);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  header h1 { margin: 0; font-size: 16px; letter-spacing: 0.4px; }
+  header p { margin: 2px 0 0; font-size: 12px; opacity: 0.9; }
+  .badge {
+    background: rgba(197, 164, 109, 0.22);
+    border: 1px solid var(--gold);
+    color: #f8efd9;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab-btn {
+    background: var(--paper);
+    color: var(--sage);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab-btn.active { background: var(--sage); color: #fff; border-color: var(--sage); }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 2px 10px rgba(37, 48, 43, 0.04);
+  }
+  .card h2 { margin: 0 0 10px; font-size: 15px; color: var(--sage); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+  label { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+  input, select, textarea {
+    width: 100%;
+    margin-top: 5px;
+    padding: 10px 11px;
+    border: 1px solid #cfc7b8;
+    border-radius: 9px;
+    font-size: 14px;
+    background: #fff;
+    color: var(--ink);
+  }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  button {
+    border: 0;
+    border-radius: 9px;
+    padding: 10px 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--sage);
+    color: #fff;
+  }
+  button.gold { background: var(--gold); color: #1d2420; }
+  button.ghost { background: #f2eee7; color: var(--ink); border: 1px solid var(--line); }
+  button.danger { background: #9b3d3d; color: #fff; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+  .kpi { background: #fcfbf8; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 10px; padding: 12px; }
+  .kpi .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .kpi .val { font-size: 18px; font-weight: 700; margin-top: 4px; color: var(--sage); }
+  .notes-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .note-card {
+    background: #fffdfa;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 13px;
+    display: grid;
+    gap: 6px;
+  }
+  .note-top { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+  .note-name { font-weight: 700; font-size: 15px; color: var(--sage); }
+  .pill { font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 600; }
+  .pill.lunas { background: #e3f2eb; color: #1f5c3f; }
+  .pill.dp { background: #fdf3dc; color: #855b0b; }
+  .money { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; padding-top: 6px; border-top: 1px dashed var(--line); }
+  .note-body { font-size: 13px; white-space: pre-line; color: #39453f; }
+  .rekap-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .rekap-table th, .rekap-table td { border: 1px solid var(--line); padding: 8px; text-align: left; }
+  .rekap-table th { background: #f3efe8; color: var(--sage); }
+  .hidden { display: none !important; }
+  @media print {
+    @page { size: A4 landscape; margin: 10mm; }
+    .no-print { display: none !important; }
+    body { background: #fff; }
+    .card { box-shadow: none; border-color: #bbb; }
+  }
+</style>
+</head>
+<body>
+<header class="no-print">
+  <div>
+    <h1>DAFTAR BOOKING DHEA MAKEUPARTIST 2027</h1>
+    <p>@dhea.makeupartist • File Terpisah Booking 2027 (Notes + Magic Paste + Drive)</p>
+  </div>
+  <span class="badge">BOOKING 2027</span>
+</header>
+
+<main>
+  <nav class="tabs no-print">
+    <button class="tab-btn active" data-tab="booking" onclick="switchTab('booking')">Booking &amp; Magic Paste</button>
+    <button class="tab-btn" data-tab="notes" onclick="switchTab('notes')">Daftar Notes</button>
+    <button class="tab-btn" data-tab="rekap" onclick="switchTab('rekap')">Rekap Bulanan &amp; Backup</button>
+  </nav>
+
+  <section id="tab-booking" class="grid" style="grid-template-columns:1fr;">
+    <div class="card">
+      <h2>Magic Paste Chat WhatsApp</h2>
+      <textarea id="magicInput" rows="3" placeholder="Tempel format bebas, misal:&#10;Nama: Nabila | Tanggal: 2027-02-14 | Alamat: Srengat, Blitar | Acara: Lamaran | Paket: Flawless | Total: 850000 | DP: 300000 | Catatan: soft glam, hijab rapi"></textarea>
+      <div class="actions">
+        <button type="button" class="gold" onclick="applyMagicPaste()">Proses Magic Paste</button>
+        <button type="button" class="ghost" onclick="fillSample()">Isi Contoh</button>
+        <button type="button" class="ghost" onclick="clearMagic()">Bersihkan</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="formTitle">Form Booking Baru (2027)</h2>
+      <input type="hidden" id="editId" />
+      <div class="grid">
+        <label>Nama Klien <input id="nama" placeholder="Nama lengkap" /></label>
+        <label>Tanggal Job <input id="tanggal" type="date" value="2027-01-15" /></label>
+        <label>Alamat / Lokasi <input id="alamat" placeholder="Kecamatan / venue" /></label>
+        <label>Acara <input id="acara" placeholder="Wisuda / Lamaran / Akad" /></label>
+        <label>Paket <input id="paket" placeholder="Nama paket makeup" /></label>
+        <label>Total Harga (Rp) <input id="total" type="number" min="0" placeholder="0" /></label>
+        <label>DP Masuk (Rp) <input id="dp" type="number" min="0" placeholder="0" /></label>
+        <label>Status <select id="status"><option value="DP">DP</option><option value="Lunas">Lunas</option></select></label>
+      </div>
+      <label style="margin-top:10px">Catatan Bebas / Request Klien
+        <textarea id="catatan" rows="3" placeholder="Referensi look, jam standby, request soflens, baju/kebaya, no WA..."></textarea>
+      </label>
+      <div class="actions">
+        <button type="button" onclick="saveBooking()">Simpan Booking</button>
+        <button type="button" class="ghost" onclick="resetForm()">Reset Form</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-notes" class="hidden">
+    <div class="card">
+      <div class="grid" style="margin-bottom:12px;">
+        <label>Filter Bulan 2027
+          <select id="filterBulan" onchange="renderNotes()">
+            <option value="ALL">Semua Bulan 2027</option>
+          </select>
+        </label>
+        <label>Cari Klien / Acara / Catatan
+          <input id="searchText" oninput="renderNotes()" placeholder="Ketik nama, alamat, paket..." />
+        </label>
+      </div>
+      <div id="notesList" class="notes-list"></div>
+    </div>
+  </section>
+
+  <section id="tab-rekap" class="hidden">
+    <div class="card" style="margin-bottom:14px;">
+      <h2>Ringkasan Tahun 2027</h2>
+      <div class="kpis" id="kpiYear"></div>
+      <div class="actions no-print">
+        <button type="button" onclick="exportJson()">Export JSON</button>
+        <label class="ghost" style="display:inline-flex;align-items:center;padding:10px 14px;border-radius:9px;cursor:pointer;margin:0;">
+          Import JSON <input type="file" accept=".json" onchange="importJson(event)" style="display:none;" />
+        </label>
+        <button type="button" class="gold" onclick="window.print()">Cetak / PDF Landscape</button>
+      </div>
+    </div>
+
+    <div class="card no-print" style="margin-bottom:14px;">
+      <h2>Backup ke Google Drive (via Google Apps Script Web App)</h2>
+      <div class="grid">
+        <label style="grid-column:1/-1">URL Web App Google Apps Script
+          <input id="gasUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+        </label>
+      </div>
+      <div class="actions">
+        <button type="button" onclick="backupToDrive()">Backup Sekarang ke Drive</button>
+        <span id="backupStatus" style="font-size:12px;color:var(--muted);align-self:center;"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Rekapan Bulanan 2027</h2>
+      <div style="overflow-x:auto;">
+        <table class="rekap-table">
+          <thead>
+            <tr>
+              <th>Bulan</th>
+              <th>Job</th>
+              <th>Total Omzet</th>
+              <th>Total DP</th>
+              <th>Sisa</th>
+            </tr>
+          </thead>
+          <tbody id="rekapBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const STORAGE_KEY = "dhea_booking_2027_standalone_v1";
+const GAS_KEY = "dhea_booking_2027_gas_url_v1";
+const MONTHS = [
+  "Januari","Februari","Maret","April","Mei","Juni",
+  "Juli","Agustus","September","Oktober","November","Desember"
+];
+
+const selBulan = document.getElementById("filterBulan");
+MONTHS.forEach((m, i) => {
+  const opt = document.createElement("option");
+  opt.value = String(i).padStart(2, "0");
+  opt.textContent = `${m} 2027`;
+  selBulan.appendChild(opt);
+});
+
+document.getElementById("gasUrl").value = localStorage.getItem(GAS_KEY) || "";
+
+function loadBookings() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+  catch { return []; }
+}
+function saveBookings(list) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+}
+function fmtRp(n) {
+  return "Rp " + Number(n || 0).toLocaleString("id-ID");
+}
+
+function switchTab(tab) {
+  ["booking", "notes", "rekap"].forEach(t => {
+    document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+  });
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tab);
+  });
+  if (tab === "notes") renderNotes();
+  if (tab === "rekap") renderRekap();
+}
+
+function fillSample() {
+  document.getElementById("magicInput").value =
+    "Nama: Citra | Tanggal: 2027-03-21 | Alamat: Jl. Merdeka, Srengat | Acara: Akad Nikah | Paket: Pengantin Exclusive | Total: 2500000 | DP: 1000000 | Catatan: request soft brown, bulu mata natural, standby 05.30";
+}
+function clearMagic() { document.getElementById("magicInput").value = ""; }
+
+function applyMagicPaste() {
+  const raw = document.getElementById("magicInput").value.trim();
+  if (!raw) return alert("Tempel teks chat terlebih dahulu.");
+  const pick = (keys) => {
+    for (const k of keys) {
+      const m = raw.match(new RegExp("(?:^|[|\\n,;])\\s*" + k + "\\s*[:=-]\\s*([^|\\n]+)", "i"));
+      if (m) return m[1].trim();
+    }
+    return "";
+  };
+  const toNum = (v) => Number(String(v || "").replace(/[^\d]/g, "")) || 0;
+  const namaVal = pick(["nama", "klien"]);
+  const tglVal = pick(["tanggal", "tgl", "date"]);
+  const alamatVal = pick(["alamat", "lokasi", "venue"]);
+  const acaraVal = pick(["acara", "event"]);
+  const paketVal = pick(["paket", "pricelist"]);
+  const totalVal = pick(["total", "harga"]);
+  const dpVal = pick(["dp", "uang muka"]);
+  const catVal = pick(["catatan", "note", "request", "ket"]);
+
+  if (namaVal) nama.value = namaVal;
+  if (tglVal && /^\d{4}-\d{2}-\d{2}$/.test(tglVal)) tanggal.value = tglVal;
+  if (alamatVal) alamat.value = alamatVal;
+  if (acaraVal) acara.value = acaraVal;
+  if (paketVal) paket.value = paketVal;
+  if (totalVal) total.value = toNum(totalVal);
+  if (dpVal) dp.value = toNum(dpVal);
+  catatan.value = catVal || raw;
+}
+
+function saveBooking() {
+  const namaVal = nama.value.trim();
+  if (!namaVal) return alert("Nama klien wajib diisi.");
+  const totalVal = Math.max(0, Number(total.value) || 0);
+  const dpVal = Math.max(0, Number(dp.value) || 0);
+  const sisaVal = Math.max(0, totalVal - dpVal);
+  const item = {
+    id: editId.value || ("BK27-" + Date.now()),
+    nama: namaVal,
+    tanggal: tanggal.value || "2027-01-01",
+    alamat: alamat.value.trim(),
+    acara: acara.value.trim(),
+    paket: paket.value.trim(),
+    total: totalVal,
+    dp: dpVal,
+    sisa: sisaVal,
+    status: sisaVal === 0 && totalVal > 0 ? "Lunas" : status.value,
+    catatan: catatan.value.trim()
+  };
+  const list = loadBookings();
+  const idx = list.findIndex(x => x.id === item.id);
+  if (idx >= 0) list[idx] = item;
+  else list.unshift(item);
+  saveBookings(list);
+  resetForm();
+  switchTab("notes");
+}
+
+function resetForm() {
+  editId.value = "";
+  formTitle.textContent = "Form Booking Baru (2027)";
+  ["nama", "alamat", "acara", "paket", "total", "dp", "catatan"].forEach(id => document.getElementById(id).value = "");
+  tanggal.value = "2027-01-15";
+  status.value = "DP";
+}
+
+function editBooking(id) {
+  const item = loadBookings().find(x => x.id === id);
+  if (!item) return;
+  editId.value = item.id;
+  formTitle.textContent = "Edit Booking 2027";
+  nama.value = item.nama;
+  tanggal.value = item.tanggal;
+  alamat.value = item.alamat;
+  acara.value = item.acara;
+  paket.value = item.paket;
+  total.value = item.total;
+  dp.value = item.dp;
+  status.value = item.status;
+  catatan.value = item.catatan;
+  switchTab("booking");
+}
+
+function deleteBooking(id) {
+  if (!confirm("Hapus catatan booking ini?")) return;
+  saveBookings(loadBookings().filter(x => x.id !== id));
+  renderNotes();
+}
+
+function renderNotes() {
+  const bulan = selBulan.value;
+  const q = searchText.value.trim().toLowerCase();
+  const list = loadBookings().filter(item => {
+    const matchMonth = bulan === "ALL" || (item.tanggal || "").slice(5, 7) === bulan;
+    const hay = `${item.nama} ${item.alamat} ${item.acara} ${item.paket} ${item.catatan}`.toLowerCase();
+    const matchQuery = !q || hay.includes(q);
+    return matchMonth && matchQuery;
+  });
+  const wrap = document.getElementById("notesList");
+  if (!list.length) {
+    wrap.innerHTML = "<p style='color:var(--muted)'>Belum ada catatan booking yang cocok.</p>";
+    return;
+  }
+  wrap.innerHTML = list.map(item => `
+    <article class="note-card">
+      <div class="note-top">
+        <div>
+          <div class="note-name">${escapeHtml(item.nama)}</div>
+          <div style="font-size:12px;color:var(--muted)">${escapeHtml(item.tanggal)} • ${escapeHtml(item.acara || "-")} • ${escapeHtml(item.paket || "-")}</div>
+        </div>
+        <span class="pill ${item.status === "Lunas" ? "lunas" : "dp"}">${escapeHtml(item.status)}</span>
+      </div>
+      <div style="font-size:12px;"><strong>Alamat:</strong> ${escapeHtml(item.alamat || "-")}</div>
+      <div class="note-body">${escapeHtml(item.catatan || "Tidak ada catatan tambahan.")}</div>
+      <div class="money">
+        <span>Total: <strong>${fmtRp(item.total)}</strong></span>
+        <span>DP: <strong>${fmtRp(item.dp)}</strong></span>
+        <span>Sisa: <strong>${fmtRp(item.sisa)}</strong></span>
+      </div>
+      <div class="actions no-print" style="margin-top:4px;">
+        <button type="button" class="ghost" onclick="editBooking('${item.id}')">Edit</button>
+        <button type="button" class="danger" onclick="deleteBooking('${item.id}')">Hapus</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function renderRekap() {
+  const list = loadBookings();
+  const totalOmzet = list.reduce((s, x) => s + Number(x.total || 0), 0);
+  const totalDp = list.reduce((s, x) => s + Number(x.dp || 0), 0);
+  const totalSisa = list.reduce((s, x) => s + Number(x.sisa || 0), 0);
+  document.getElementById("kpiYear").innerHTML = `
+    <div class="kpi"><div class="lbl">Total Job 2027</div><div class="val">${list.length}</div></div>
+    <div class="kpi"><div class="lbl">Total Omzet</div><div class="val">${fmtRp(totalOmzet)}</div></div>
+    <div class="kpi"><div class="lbl">Total DP Masuk</div><div class="val">${fmtRp(totalDp)}</div></div>
+    <div class="kpi"><div class="lbl">Total Sisa</div><div class="val">${fmtRp(totalSisa)}</div></div>
+  `;
+
+  const tbody = document.getElementById("rekapBody");
+  tbody.innerHTML = MONTHS.map((m, i) => {
+    const mm = String(i + 1).padStart(2, "0");
+    const rows = list.filter(x => (x.tanggal || "").startsWith(`2027-${mm}`));
+    const om = rows.reduce((s, x) => s + Number(x.total || 0), 0);
+    const dp = rows.reduce((s, x) => s + Number(x.dp || 0), 0);
+    const si = rows.reduce((s, x) => s + Number(x.sisa || 0), 0);
+    return `<tr>
+      <td><strong>${m} 2027</strong></td>
+      <td>${rows.length}</td>
+      <td>${fmtRp(om)}</td>
+      <td>${fmtRp(dp)}</td>
+      <td>${fmtRp(si)}</td>
+    </tr>`;
+  }).join("");
+}
+
+function exportJson() {
+  const blob = new Blob([JSON.stringify({ app: "daftar-booking-dhea-2027", exportedAt: new Date().toISOString(), data: loadBookings() }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "daftar-booking-dhea-2027.json";
+  a.click();
+}
+
+function importJson(ev) {
+  const file = ev.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      const rows = Array.isArray(parsed) ? parsed : (parsed.data || []);
+      if (!Array.isArray(rows)) throw new Error("Format tidak valid");
+      saveBookings(rows);
+      alert("Backup JSON berhasil dipulihkan.");
+      renderRekap();
+    } catch {
+      alert("File JSON tidak valid.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+async function backupToDrive() {
+  const url = document.getElementById("gasUrl").value.trim();
+  const statusEl = document.getElementById("backupStatus");
+  localStorage.setItem(GAS_KEY, url);
+  if (!url) return alert("Masukkan URL Web App Google Apps Script terlebih dahulu.");
+  statusEl.textContent = "Mengirim backup...";
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        app: "daftar-booking-dhea-2027",
+        exportedAt: new Date().toISOString(),
+        bookings: loadBookings()
+      })
+    });
+    statusEl.textContent = res.ok ? "Backup terkirim ke Drive (" + new Date().toLocaleTimeString("id-ID") + ")" : "Gagal mengirim backup.";
+  } catch {
+    statusEl.textContent = "Gagal terhubung ke Apps Script (cek izin/URL).";
+  }
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+renderNotes();
+renderRekap();
+</script>
+</body>
+</html>
